@@ -5,6 +5,9 @@
     <a href="{{ route('resep.fixer.history') }}" class="btn btn-outline-secondary">
         History
     </a>
+    <a href="{{ route('suffix.finder.index') }}" class="btn btn-outline-secondary">
+        Manual Fix
+    </a>
     @if (session('status'))
         <div class="alert alert-success">{{ session('status') }}</div>
     @endif
@@ -194,21 +197,21 @@
       </thead>
       <tbody>
         ${totalBiasa === 0 ? `
-                  <tr><td colspan="5" class="text-center text-muted">Tidak ada</td></tr>`
+                          <tr><td colspan="5" class="text-center text-muted">Tidak ada</td></tr>`
         : biasa.map((row, i) => {
             const kode = row.kode ?? row.kode_barang ?? row.kode_brng ?? '';
             const jumlah = row.jumlah ?? row.jml ?? '';
             const aturan = row.aturan_pakai ?? '';
             const ket   = row.keterangan ?? '';
             return `
-                      <tr>
-                        <td>${i+1}</td>
-                        <td>${escapeHtml(kode)}</td>
-                        <td>${escapeHtml(jumlah)}</td>
-                        <td>${escapeHtml(aturan)}</td>
-                        <td>${escapeHtml(ket)}</td>
-                      </tr>
-                    `;
+                              <tr>
+                                <td>${i+1}</td>
+                                <td>${escapeHtml(kode)}</td>
+                                <td>${escapeHtml(jumlah)}</td>
+                                <td>${escapeHtml(aturan)}</td>
+                                <td>${escapeHtml(ket)}</td>
+                              </tr>
+                            `;
           }).join('')}
       </tbody>
     </table>
@@ -235,7 +238,7 @@
       </thead>
       <tbody>
         ${totalRacik === 0 ? `
-                  <tr><td colspan="6" class="text-center text-muted">Tidak ada</td></tr>`
+                          <tr><td colspan="6" class="text-center text-muted">Tidak ada</td></tr>`
         : racik.map((row, i) => {
             const noRacik = row.no_racik ?? '';
             const nama    = row.nama_racik ?? '';
@@ -243,15 +246,15 @@
             const aturan  = row.aturan_pakai ?? '';
             const ket     = row.keterangan ?? '';
             return `
-                      <tr>
-                        <td>${i+1}</td>
-                        <td>${escapeHtml(noRacik)}</td>
-                        <td>${escapeHtml(nama)}</td>
-                        <td>${escapeHtml(jumlah)}</td>
-                        <td>${escapeHtml(aturan)}</td>
-                        <td>${escapeHtml(ket)}</td>
-                      </tr>
-                    `;
+                              <tr>
+                                <td>${i+1}</td>
+                                <td>${escapeHtml(noRacik)}</td>
+                                <td>${escapeHtml(nama)}</td>
+                                <td>${escapeHtml(jumlah)}</td>
+                                <td>${escapeHtml(aturan)}</td>
+                                <td>${escapeHtml(ket)}</td>
+                              </tr>
+                            `;
           }).join('')}
       </tbody>
     </table>

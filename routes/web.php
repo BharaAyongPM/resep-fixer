@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ResepFixerController;
+use App\Http\Controllers\SuffixFinderController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -33,4 +34,7 @@ Route::prefix('resep-fixer')->middleware('simple.auth')->group(function () {
     Route::get('/detail/{noResep}', [ResepFixerController::class, 'detail'])
         ->where('noResep', '[0-9]+') // no_resep numeric (YYYYMMDDdddd)
         ->name('resep.fixer.detail');
+});
+Route::prefix('suffix-finder')->middleware('simple.auth')->group(function () {
+    Route::get('/', [SuffixFinderController::class, 'index'])->name('suffix.finder.index');
 });

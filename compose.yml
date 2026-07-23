@@ -1,0 +1,31 @@
+services:
+  resep-fixer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: resep-fixer
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8086}:80"
+    env_file:
+      - .env
+    environment:
+      APP_ENV: "${DOCKER_APP_ENV:-production}"
+      APP_DEBUG: "${DOCKER_APP_DEBUG:-false}"
+      APP_URL: "${DOCKER_APP_URL:-http://localhost:8086}"
+      # DB_HOST=127.0.0.1 dari host tidak dapat dipakai di dalam container.
+      # Isi DOCKER_DB_HOST bila database log berada di server lain.
+      DB_HOST: "${DOCKER_DB_HOST:-host.docker.internal}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - resep_fixer_storage:/var/www/html/storage
+    networks:
+      - resep_fixer_network
+
+volumes:
+  resep_fixer_storage:
+
+networks:
+  resep_fixer_network:
+    driver: bridge

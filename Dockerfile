@@ -39,14 +39,7 @@ COPY --chown=www-data:www-data . .
 COPY docker/php.ini /usr/local/etc/php/conf.d/99-resep-fixer.ini
 COPY docker/entrypoint.sh /usr/local/bin/resep-fixer-entrypoint
 
-RUN composer dump-autoload \
-        --no-dev \
-        --no-interaction \
-        --no-scripts \
-        --optimize \
-    && php artisan package:discover --ansi \
-    && chmod +x /usr/local/bin/resep-fixer-entrypoint \
-    && mkdir -p \
+RUN mkdir -p \
         storage/app/public \
         storage/framework/cache/data \
         storage/framework/sessions \
@@ -54,6 +47,17 @@ RUN composer dump-autoload \
         storage/framework/views \
         storage/logs \
         bootstrap/cache \
+    && rm -f bootstrap/cache/*.php
+
+RUN composer dump-autoload \
+        --no-dev \
+        --no-interaction \
+        --no-scripts \
+        --optimize
+
+RUN php artisan package:discover --ansi
+
+RUN chmod +x /usr/local/bin/resep-fixer-entrypoint \
     && chown -R www-data:www-data storage bootstrap/cache
 
 EXPOSE 80
